@@ -1,0 +1,45 @@
+app:
+  name: enterprise-document-intelligence
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  output_dir: results/outputs
+
+openai:
+  model: gpt-4o
+  temperature: 0.1
+
+ocr:
+  language: eng
+  tesseract_cmd:
+
+documents:
+  supported_extensions:
+    - .pdf
+    - .png
+    - .jpg
+    - .jpeg
+    - .tiff
+    - .bmp
+
+extraction:
+  invoice_fields:
+    - invoice_number
+    - vendor_name
+    - customer_name
+    - invoice_date
+    - due_date
+    - currency
+    - total_amount
+    - line_items
+  contract_fields:
+    - title
+    - effective_date
+    - expiration_date
+    - parties
+    - governing_law
+    - payment_terms
+    - termination_clause
+    - confidentiality_clause
+    - renewal_clause
